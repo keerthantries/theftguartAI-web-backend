@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs & coverage
+*.log
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Markdown, plans, and doc files
+*.md
+docs/
+*PLAN*
+*plan*
