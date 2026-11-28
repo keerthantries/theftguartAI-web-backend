@@ -14,8 +14,6 @@ coverage/
 .DS_Store
 Thumbs.db
 
-# Markdown, plans, and doc files
+# Documentation and markdown files
 *.md
 docs/
-*PLAN*
-*plan*
