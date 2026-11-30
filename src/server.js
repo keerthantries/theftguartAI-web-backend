@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import app from "./app.js";
 import { env } from "./config/env.js";
 import { connectDB, disconnectDB } from "./config/db.js";
+import { verifyMailer } from "./mail/transport.js";
 
 async function start() {
   try {
@@ -14,6 +15,7 @@ async function start() {
   const server = createServer(app);
   server.listen(env.port, () => {
     console.log(`[api] listening on http://localhost:${env.port}`);
+    verifyMailer();
   });
 
   let closing = false;

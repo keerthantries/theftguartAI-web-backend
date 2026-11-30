@@ -4,6 +4,7 @@ import { Plan } from "../models/Plan.js";
 import { httpError } from "../utils/httpError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 import { escapeRegex } from "../utils/slug.js";
+import { sendLeadEmailsInBackground } from "../mail/sendLeadEmails.js";
 
 function isHoneypot(body) {
   return Boolean(
@@ -58,6 +59,9 @@ export const create = asyncHandler(async (req, res) => {
     ok: true,
     lead: { id: lead.id, createdAt: lead.createdAt },
   });
+
+  // Emails are best-effort: the lead is already saved and the response sent.
+  sendLeadEmailsInBackground(lead);
 });
 
 export const list = asyncHandler(async (req, res) => {

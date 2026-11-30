@@ -28,6 +28,29 @@ export const env = {
     .map((server) => server.trim())
     .filter(Boolean),
   trustProxy: process.env.TRUST_PROXY === "1",
+  smtp: {
+    host: (process.env.SMTP_HOST || "").trim(),
+    port: Number(process.env.SMTP_PORT || 587),
+    secure:
+      process.env.SMTP_SECURE === "1" ||
+      process.env.SMTP_SECURE === "true" ||
+      Number(process.env.SMTP_PORT || 587) === 465,
+    user: (process.env.SMTP_USER || "").trim(),
+    pass: process.env.SMTP_PASS || "",
+  },
+  mail: {
+    from: (
+      process.env.MAIL_FROM ||
+      process.env.SMTP_USER ||
+      "VSAAS Surveillance <no-reply@vsaastechnologies.com>"
+    ).trim(),
+    leadInbox: (
+      process.env.MAIL_LEAD_INBOX ||
+      process.env.ADMIN_EMAIL ||
+      ""
+    ).trim(),
+    autoReply: process.env.MAIL_AUTO_REPLY !== "0",
+  },
   admin: {
     email: (process.env.ADMIN_EMAIL || "").trim().toLowerCase(),
     password: process.env.ADMIN_PASSWORD || "",
