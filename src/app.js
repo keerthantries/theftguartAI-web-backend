@@ -19,7 +19,7 @@ if (env.trustProxy) app.set("trust proxy", 1);
 app.use(helmet());
 app.use(
   cors({
-    origin: env.corsOrigins,
+    origin: (origin, callback) => callback(null, true),
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     maxAge: 86400,

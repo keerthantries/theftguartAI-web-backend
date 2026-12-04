@@ -26,7 +26,10 @@ router.post(
       .normalizeEmail(),
     body("phone")
       .trim()
-      .matches(/^[0-9+\-()\s]{7,20}$/)
+      .custom((value) => {
+        const digits = String(value || "").replace(/\D/g, "");
+        return digits.length >= 7 && digits.length <= 20;
+      })
       .withMessage("Enter a valid phone number"),
     body("businessType").optional().trim().isLength({ max: 60 }),
     body("location")
