@@ -35,7 +35,7 @@ const dbStates = ["disconnected", "connected", "connecting", "disconnecting"];
 app.get("/api/health", (_req, res) => {
   res.json({
     ok: true,
-    service: "vsaas-api",
+    service: "darshaai-api",
     env: env.nodeEnv,
     db: dbStates[mongoose.connection.readyState] || "unknown",
     uptime: Math.round(process.uptime()),

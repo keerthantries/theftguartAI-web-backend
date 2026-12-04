@@ -42,7 +42,7 @@ export const env = {
     from: (
       process.env.MAIL_FROM ||
       process.env.SMTP_USER ||
-      "VSAAS Surveillance <no-reply@vsaastechnologies.com>"
+      "DarshaAI <no-reply@darshaai.com>"
     ).trim(),
     leadInbox: (
       process.env.MAIL_LEAD_INBOX ||
@@ -54,6 +54,6 @@ export const env = {
   admin: {
     email: (process.env.ADMIN_EMAIL || "").trim().toLowerCase(),
     password: process.env.ADMIN_PASSWORD || "",
-    name: (process.env.ADMIN_NAME || "VSAAS Admin").trim(),
+    name: (process.env.ADMIN_NAME || "DarshaAI Admin").trim(),
   },
 };

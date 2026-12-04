@@ -11,7 +11,7 @@ const adminSchema = new mongoose.Schema(
       trim: true,
       maxlength: 120,
     },
-    name: { type: String, trim: true, maxlength: 80, default: "VSAAS Admin" },
+    name: { type: String, trim: true, maxlength: 80, default: "DarshaAI Admin" },
     passwordHash: { type: String, required: true, select: false },
     active: { type: Boolean, default: true },
     lastLoginAt: { type: Date, default: null },

@@ -58,7 +58,7 @@ export function leadNotification(lead = {}) {
 
   const replyHref = email
     ? `mailto:${encodeURIComponent(email).replace(/%40/g, "@")}?subject=${encodeURIComponent(
-        "Re: your VSAAS Surveillance enquiry",
+        "Re: your DarshaAI enquiry",
       )}`
     : "";
 
@@ -80,7 +80,7 @@ export function leadNotification(lead = {}) {
     ${replyHref ? button(replyHref, `Reply to ${fullName}`, { full: true }) : ""}
     <p style="margin:18px 0 0;padding:14px 16px;background:${SOFT};border:1px solid ${LINE};border-radius:8px;font-family:${FONT};font-size:12px;line-height:1.7;color:${MUTE};">
       <strong style="color:${INK};">Automated notification.</strong>
-      This lead is also saved in the VSAAS admin dashboard.
+      This lead is also saved in the DarshaAI admin dashboard.
     </p>`;
 
   const text = [
@@ -106,7 +106,7 @@ export function leadNotification(lead = {}) {
     html: renderLayout({
       eyebrow: "New lead",
       heading: "New demo request",
-      preheader: `${fullName} from ${lead.location || "the website"} wants a VSAAS demo.`,
+      preheader: `${fullName} from ${lead.location || "the website"} wants a DarshaAI demo.`,
       content,
     }),
     text,

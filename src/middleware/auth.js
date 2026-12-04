@@ -4,8 +4,8 @@ import { Admin } from "../models/Admin.js";
 import { httpError } from "../utils/httpError.js";
 import { asyncHandler } from "../utils/asyncHandler.js";
 
-const ISSUER = "vsaas-api";
-const AUDIENCE = "vsaas-admin";
+const ISSUER = "darshaai-api";
+const AUDIENCE = "darshaai-admin";
 
 export function signToken(admin) {
   return jwt.sign(

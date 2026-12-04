@@ -37,13 +37,13 @@ function header() {
             <td valign="middle">
               <img
                 src="${LOGO}"
-                alt="VSAAS Surveillance"
+                alt="DarshaAI"
                 height="30"
                 style="display:block;height:30px;width:auto;max-width:100%;border:0;outline:none;text-decoration:none;font-family:${FONT};font-size:19px;font-weight:700;letter-spacing:0.04em;color:${INK};"
               />
             </td>
             <td valign="middle" align="right" style="font-family:${FONT};font-size:10px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#a39698;">
-              AI&nbsp;Surveillance
+              AI&nbsp;Intelligence
             </td>
           </tr>
         </table>
@@ -126,17 +126,17 @@ export function renderLayout({
             <tr>
               <td class="px" style="padding:22px 34px 24px;border-top:1px solid ${LINE};background:#fbfaf9;">
                 <p style="margin:0 0 4px;font-family:${FONT};font-size:12px;font-weight:700;color:${INK};">
-                  VSAAS Surveillance Technologies
+                  DarshaAI Technologies
                 </p>
                 <p style="margin:0 0 8px;font-family:${FONT};font-size:12px;line-height:1.6;color:${MUTE};">
                   Capital Park, Madhapur, Hyderabad, Telangana 500081, India
                 </p>
                 <p style="margin:0;font-family:${FONT};font-size:12px;line-height:1.8;color:${MUTE};">
-                  <a href="mailto:info@vsaastechnologies.com" style="color:${BRAND};text-decoration:none;">info@vsaastechnologies.com</a>
+                  <a href="mailto:info@darshaai.com" style="color:${BRAND};text-decoration:none;">info@darshaai.com</a>
                   &nbsp;·&nbsp;
                   <a href="tel:+918125291166" style="color:${BRAND};text-decoration:none;">+91 8125291166</a>
                   &nbsp;·&nbsp;
-                  <a href="https://vsaastechnologies.com" style="color:${BRAND};text-decoration:none;">vsaastechnologies.com</a>
+                  <a href="https://darshaai.com" style="color:${BRAND};text-decoration:none;">darshaai.com</a>
                 </p>
               </td>
             </tr>
