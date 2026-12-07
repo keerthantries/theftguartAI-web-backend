@@ -119,6 +119,8 @@ export const update = asyncHandler(async (req, res) => {
   const changes = {};
   if (req.body.status !== undefined) changes.status = req.body.status;
   if (req.body.notes !== undefined) changes.notes = req.body.notes;
+  if (req.body.source !== undefined)
+    changes.source = String(req.body.source).trim();
 
   const lead = await Lead.findByIdAndUpdate(req.params.id, changes, {
     new: true,

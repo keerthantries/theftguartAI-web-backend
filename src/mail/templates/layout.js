@@ -9,7 +9,8 @@ const INK = "#1c1416";
 const MUTE = "#6f6264";
 const LINE = "#eae3e0";
 const SOFT = "#faf8f7";
-const LOGO = "https://darshaai.com/darsha-logo.png";
+const LOGO =
+  "https://res.cloudinary.com/doqbjnliq/image/upload/v1796630275/Asset_5_4x_iulfu9.png";
 
 const FONT = "Arial,Helvetica,sans-serif";
 
