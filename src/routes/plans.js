@@ -55,7 +55,7 @@ router.delete(
   requireAuth,
   [param("id").isMongoId().withMessage("Invalid plan id")],
   validate,
-  plans.deactivate,
+  plans.remove,
 );
 
 export default router;

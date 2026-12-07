@@ -94,3 +94,9 @@ export const deactivate = asyncHandler(async (req, res) => {
   if (!plan) throw httpError(404, "not_found", "Plan not found");
   res.json({ ok: true, plan });
 });
+
+export const remove = asyncHandler(async (req, res) => {
+  const plan = await Plan.findByIdAndDelete(req.params.id);
+  if (!plan) throw httpError(404, "not_found", "Plan not found");
+  res.json({ ok: true, plan });
+});
