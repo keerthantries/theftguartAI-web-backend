@@ -19,7 +19,14 @@ if (env.trustProxy) app.set("trust proxy", 1);
 app.use(helmet());
 app.use(
   cors({
-    origin: (origin, callback) => callback(null, true),
+    origin: (origin, callback) => {
+      if (!origin || env.corsOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      const err = new Error("Not allowed by CORS");
+      err.status = 403;
+      return callback(err);
+    },
     methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
     maxAge: 86400,
