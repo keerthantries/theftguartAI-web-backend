@@ -132,7 +132,7 @@ export function renderLayout({
                   Capital Park, Madhapur, Hyderabad, Telangana 500081, India
                 </p>
                 <p style="margin:0;font-family:${FONT};font-size:12px;line-height:1.8;color:${MUTE};">
-                  <a href="mailto:info@darshaai.com" style="color:${BRAND};text-decoration:none;">info@darshaai.com</a>
+                  <a href="mailto:info@vsaastechnologies.com" style="color:${BRAND};text-decoration:none;">info@vsaastechnologies.com</a>
                   &nbsp;·&nbsp;
                   <a href="tel:+918125291166" style="color:${BRAND};text-decoration:none;">+91 8125291166</a>
                   &nbsp;·&nbsp;
