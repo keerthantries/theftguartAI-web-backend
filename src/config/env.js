@@ -38,7 +38,11 @@ export const env = {
     user: (process.env.SMTP_USER || "").trim(),
     pass: process.env.SMTP_PASS || "",
   },
+  resend: {
+    apiKey: (process.env.RESEND_API_KEY || "").trim(),
+  },
   mail: {
+    provider: (process.env.MAIL_PROVIDER || "").trim().toLowerCase(),
     from: (
       process.env.MAIL_FROM ||
       process.env.SMTP_USER ||
