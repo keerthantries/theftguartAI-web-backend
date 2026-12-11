@@ -12,6 +12,27 @@ function isHoneypot(body) {
   );
 }
 
+function normalizeModules(value) {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item ?? "").trim()).filter(Boolean);
+  }
+  if (typeof value === "string" && value.trim()) {
+    try {
+      const parsed = JSON.parse(value);
+      if (Array.isArray(parsed)) {
+        return parsed.map((item) => String(item ?? "").trim()).filter(Boolean);
+      }
+    } catch {
+      /* treat as comma-separated list */
+    }
+    return value
+      .split(",")
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+  return [];
+}
+
 export const create = asyncHandler(async (req, res) => {
   // Bots fill the hidden field. Accept silently but store nothing.
   if (isHoneypot(req.body)) {
@@ -44,11 +65,7 @@ export const create = asyncHandler(async (req, res) => {
       name: plan ? plan.name : null,
       priceLabel: plan ? plan.priceLabel : null,
     },
-    aiModules: Array.isArray(body.aiModules)
-      ? body.aiModules
-      : typeof body.aiModules === "string" && body.aiModules
-        ? body.aiModules.split(",").map((m) => m.trim()).filter(Boolean)
-        : [],
+    aiModules: normalizeModules(body.aiModules),
     status: "new",
     source: (body.source || "website").trim(),
     page: (body.page || "").trim(),
@@ -116,16 +133,41 @@ export const update = asyncHandler(async (req, res) => {
     throw httpError(400, "invalid_id", "Invalid lead id");
   }
 
-  const changes = {};
-  if (req.body.status !== undefined) changes.status = req.body.status;
-  if (req.body.notes !== undefined) changes.notes = req.body.notes;
-  if (req.body.source !== undefined)
-    changes.source = String(req.body.source).trim();
-
-  const lead = await Lead.findByIdAndUpdate(req.params.id, changes, {
-    new: true,
-    runValidators: true,
-  });
+  const lead = await Lead.findById(req.params.id);
   if (!lead) throw httpError(404, "not_found", "Lead not found");
+
+  if (req.body.status !== undefined && req.body.status !== lead.status) {
+    const flow = ["new", "contacted", "qualified", "closed"];
+    const currentIndex = flow.indexOf(lead.status);
+    if (currentIndex === -1 || req.body.status !== flow[currentIndex + 1]) {
+      throw httpError(
+        422,
+        "validation_failed",
+        "Status can only move forward one stage at a time",
+        [{ field: "status", message: "Status can only move forward one stage at a time" }],
+      );
+    }
+    lead.status = req.body.status;
+  }
+
+  if (req.body.source !== undefined) {
+    const source = String(req.body.source).trim();
+    if (lead.sourceLocked) {
+      if (source !== lead.source) {
+        throw httpError(
+          422,
+          "validation_failed",
+          "Lead source can only be changed once",
+          [{ field: "source", message: "Lead source can only be changed once" }],
+        );
+      }
+    } else if (source !== lead.source) {
+      lead.source = source;
+      lead.sourceLocked = true;
+    }
+  }
+
+  if (req.body.notes !== undefined) lead.notes = req.body.notes;
+  await lead.save();
   res.json({ ok: true, lead });
 });

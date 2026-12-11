@@ -36,6 +36,7 @@ const leadSchema = new mongoose.Schema(
     status: { type: String, enum: LEAD_STATUSES, default: "new", index: true },
     notes: { type: String, trim: true, maxlength: 2000, default: "" },
     source: { type: String, trim: true, maxlength: 60, default: "website" },
+    sourceLocked: { type: Boolean, default: false },
     page: { type: String, trim: true, maxlength: 200, default: "" },
     referrer: { type: String, trim: true, maxlength: 500, default: "" },
   },

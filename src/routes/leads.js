@@ -17,7 +17,7 @@ router.post(
     body("firstName")
       .trim()
       .isLength({ min: 1, max: 60 })
-      .withMessage("First name is required"),
+      .withMessage("Name is required"),
     body("email")
       .trim()
       .isEmail()
@@ -79,6 +79,7 @@ router.patch(
     param("id").isMongoId().withMessage("Invalid lead id"),
     body("status").optional().isIn(LEAD_STATUSES),
     body("notes").optional().trim().isLength({ max: 2000 }),
+    body("source").optional().trim().isLength({ max: 60 }),
   ],
   validate,
   leads.update,
