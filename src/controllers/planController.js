@@ -20,6 +20,7 @@ function readPlanInput(body) {
     "tagline",
     "price",
     "priceLabel",
+    "aiModuleLimit",
     "unit",
     "features",
     "badge",
@@ -42,6 +43,13 @@ function readPlanInput(body) {
     if (!input.priceLabel) input.priceLabel = formatPrice(input.price);
   }
 
+  if (input.aiModuleLimit !== undefined) {
+    const limit = Math.round(Number(input.aiModuleLimit));
+    input.aiModuleLimit = Number.isFinite(limit)
+      ? Math.min(12, Math.max(1, limit))
+      : 4;
+  }
+
   if (input.name && !input.slug) input.slug = toSlug(input.name);
 
   return input;
@@ -59,6 +67,7 @@ export const listAll = asyncHandler(async (_req, res) => {
 
 export const create = asyncHandler(async (req, res) => {
   const input = readPlanInput(req.body);
+  if (input.aiModuleLimit === undefined) input.aiModuleLimit = 4;
   if (!input.slug || !/^[a-z0-9-]+$/.test(input.slug)) {
     throw httpError(422, "validation_failed", "Invalid plan slug", [
       { field: "slug", message: "Use lowercase letters, numbers and dashes" },

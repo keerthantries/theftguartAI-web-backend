@@ -12,8 +12,9 @@ const planSchema = new mongoose.Schema(
       match: /^[a-z0-9-]+$/,
     },
     tagline: { type: String, trim: true, maxlength: 160, default: "" },
-    price: { type: Number, default: null, min: 0 },
+    price: { type: Number, default: null, min: 0, max: 9999999 },
     priceLabel: { type: String, trim: true, maxlength: 40, default: "" },
+    aiModuleLimit: { type: Number, min: 1, max: 12 },
     unit: {
       type: String,
       trim: true,

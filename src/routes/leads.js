@@ -21,16 +21,16 @@ router.post(
     body("email")
       .trim()
       .isEmail()
-      .withMessage("Enter a valid email address")
+      .withMessage("Please enter a valid email address.")
       .isLength({ max: 120 })
       .normalizeEmail(),
     body("phone")
       .trim()
       .custom((value) => {
         const digits = String(value || "").replace(/\D/g, "");
-        return digits.length >= 7 && digits.length <= 20;
+        return digits.length >= 10 && digits.length <= 20;
       })
-      .withMessage("Enter a valid phone number"),
+      .withMessage("Enter a valid phone number with at least 10 digits"),
     body("businessType").optional().trim().isLength({ max: 60 }),
     body("location")
       .trim()

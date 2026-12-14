@@ -10,6 +10,7 @@ const plans = [
     tagline: "For a single store finding its footing.",
     price: 6999,
     priceLabel: "₹6,999",
+    aiModuleLimit: 4,
     unit: "/ store / month",
     features: [
       "Up to 8 camera feeds",
@@ -30,6 +31,7 @@ const plans = [
     tagline: "For multi-store teams that need evidence fast.",
     price: 11999,
     priceLabel: "₹11,999",
+    aiModuleLimit: 8,
     unit: "/ store / month",
     features: [
       "Up to 20 camera feeds",
@@ -51,6 +53,7 @@ const plans = [
     tagline: "For chains with custom security and compliance needs.",
     price: null,
     priceLabel: "Custom",
+    aiModuleLimit: 12,
     unit: "pricing",
     features: [
       "Unlimited camera feeds",
